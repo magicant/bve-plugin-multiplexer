@@ -15,8 +15,23 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v3.7.0
     - name: Build
       run: cargo check --verbose
     - name: Run tests
       run: cargo test --verbose
+
+  lockfile:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v3.7.0
+      with:
+        persist-credentials: false
+    - name: Install gh-actions-lock
+      run: gh extension install github/gh-actions-lock
+    - name: Verify actions.lock
+      run: gh actions-lock --verify
